@@ -15,8 +15,8 @@ fun walk(dir: str, out: &var List<String>): void {
     while name in &names {
         val full = if dir.ends_with("/") { "${dir}${name}" } else { "${dir}/${name}" }
         if Dir.is_dir(full.as_str()) {
-            if name.as_str() != "target" && !name.as_str().starts_with(".") { walk(full.as_str(), out) }
-        } else if name.as_str().ends_with(".kf") {
+            if name.as_str() != "target" && !name.starts_with(".") { walk(full, out) }
+        } else if name.ends_with(".kf") {
             out.push(full)
         }
     }

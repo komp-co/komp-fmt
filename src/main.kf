@@ -27,9 +27,9 @@ fun main(): int32 {
     if paths.is_empty() { paths.push(String.from(".")) }
     var status: int32 = 0
     while path in &paths {
-        val files = source_files(path.as_str())
+        val files = source_files(path)
         while file in &files {
-            val result = format_file(file.as_str(), check)
+            val result = format_file(file, check)
             if result > status { status = result }
         }
     }
@@ -43,7 +43,7 @@ fun format_file(path: str, check: bool): int32 {
         eprintln(&"komp-fmt: cannot read ${path}")
         return 1
     }
-    val formatted = format_source(text.as_str()) ?: {
+    val formatted = format_source(text) ?: {
         eprintln(&"komp-fmt: ${path}: left as it is: a literal is left open, or the layout would change its words")
         return 1
     }
