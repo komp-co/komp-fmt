@@ -1,4 +1,5 @@
 import core.assert.assert_eq
+import testing.test
 
 @test
 fun indentation_is_not_a_word(): void {
