@@ -1,8 +1,6 @@
 // Where each line goes: its indentation from the brackets open around it,
 // and the blank lines kept between lines.
 
-import alloc.list.*
-
 /// A bracket still open, and the indentation the lines it holds are
 /// counted from.
 struct Opener {
@@ -33,7 +31,7 @@ pub fun lay_out(lines: &List<SourceLine>): String {
         if blank_waiting && !after_block_opener && !closes_first { out.push_byte(10) }
         blank_waiting = false
         if line.verbatim {
-            out.append(line.text.as_str())
+            out.append(line.text)
         } else {
             val continuing = !closes_first && (after_operator || line.continues)
             line_indent = if closes_first && !open.is_empty() {
@@ -45,7 +43,7 @@ pub fun lay_out(lines: &List<SourceLine>): String {
             }
             if continuing { line_indent = line_indent + 4 } else { statement_indent = line_indent }
             while _ in 0..line_indent { out.push_byte(32) }
-            out.append(line.text.as_str())
+            out.append(line.text)
             // A block opened by a continued line holds lines counted from the
             // statement, as `if a &&` / `b {` does.
             val block_indent = if continuing { statement_indent } else { line_indent }

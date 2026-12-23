@@ -8,6 +8,6 @@ pub fun format_source(text: str): String? {
     val lines = scan_lines(text) ?: return null
     if lines.is_empty() { return Option.Some(String.from("")) }
     val formatted = lay_out(&lines)
-    if !same_words(text, formatted.as_str()) { return null }
+    if !same_words(text, formatted) { return null }
     return Option.Some(formatted)
 }

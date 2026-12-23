@@ -3,8 +3,6 @@
 // before or after it. String and char literals and comments are copied byte
 // for byte; only the whitespace between code tokens is normalized.
 
-import alloc.list.*
-
 /// One line of source. A line that starts inside a multi-line string is
 /// `verbatim`: its bytes are the string's, and are kept as they are.
 pub struct SourceLine {
@@ -122,11 +120,11 @@ impl Scanner {
             })
             return true
         }
-        val code = out.as_str().substring(0, code_len)
+        val code = out.substring(0, code_len)
         into.push(SourceLine {
             verbatim: false, text: out, brackets: brackets, leading_closers: leading_closers,
-            has_code: code_len > 0, ends_with_operator: ends_with_operator(code.as_str()),
-            continues: starts_continuation(code.as_str())
+            has_code: code_len > 0, ends_with_operator: ends_with_operator(code),
+            continues: starts_continuation(code)
         })
         return true
     }
